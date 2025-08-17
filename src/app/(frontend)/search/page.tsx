@@ -1,12 +1,11 @@
 import type { Metadata } from 'next/types'
 
-import { CollectionArchive } from '@/components/CollectionArchive'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
 import { Search } from '@/search/Component'
 import PageClient from './page.client'
-import { CardPostData } from '@/components/Card'
+import { Card, CardPostData } from '@/components/Card'
 
 type Args = {
   searchParams: Promise<{
@@ -64,7 +63,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
       <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none text-center">
-          <h1 className="mb-8 lg:mb-16">Search</h1>
+          <h1 className="mb-8 lg:mb-16">Поиск по каталогу</h1>
 
           <div className="max-w-[50rem] mx-auto">
             <Search />
@@ -73,9 +72,25 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
       </div>
 
       {posts.totalDocs > 0 ? (
-        <CollectionArchive posts={posts.docs as CardPostData[]} />
+        <div className="container">
+          <div
+            className="
+              columns-1 sm:columns-2 lg:columns-3 xl:columns-4
+              gap-6
+              [column-fill:balance]
+            "
+          >
+            {(posts.docs as CardPostData[]).map((post, index) => (
+              <div key={index} className="mb-6 break-inside-avoid">
+                <div className="image-wrapper group overflow-hidden rounded-lg">
+                  <Card doc={post} relationTo="posts" showCategories />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       ) : (
-        <div className="container">No results found.</div>
+        <div className="container">Нет результатов.</div>
       )}
     </div>
   )

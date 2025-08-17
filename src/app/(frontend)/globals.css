@@ -101,3 +101,46 @@ html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
 }
+
+.image-wrapper img {
+  filter: opacity(0.5) grayscale(100%) contrast(1) brightness(0.6) hue-rotate(220deg);
+  transition: filter 0.6s ease-in-out;
+}
+
+/* Эффект для десктопа: цвет при hover */
+.group:hover .image-wrapper img {
+  filter: none;
+}
+
+/* Текст и overlay: видны только при hover на десктопе */
+.absolute.bottom-0,
+.absolute.inset-0 {
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.group:hover .absolute.bottom-0,
+.group:hover .absolute.inset-0 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Мобильные устройства: цвет и текст при active-mobile */
+@media (max-width: 768px) {
+  .active-mobile .image-wrapper img {
+    filter: none !important;
+  }
+  .active-mobile .absolute.bottom-0,
+  .active-mobile .absolute.inset-0 {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
